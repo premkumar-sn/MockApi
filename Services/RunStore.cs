@@ -37,7 +37,8 @@ public class RunStore
             FailedAt    = null,
             CancelledAt = null,
             StatusUrl   = $"/api/v1/runs/{runId}",
-            ResultUrl   = $"/api/v1/runs/{runId}/result"
+            ResultUrl   = $"/api/v1/runs/{runId}/result",
+            DownloadFile = false
         };
 
         _runs[runId] = new RunEntry(response, 0);
@@ -96,7 +97,8 @@ public class RunStore
             FailedAt           = failedAt,
             CancelledAt        = current.CancelledAt,
             StatusUrl          = null,   // not included in status response
-            ResultUrl          = current.ResultUrl
+            ResultUrl          = current.ResultUrl,
+            DownloadFile       = newStatus == RunStatus.Completed
         };
 
         _runs[runId] = new RunEntry(updated, callCount + 1);

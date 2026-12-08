@@ -27,7 +27,7 @@ public class RunsController : ControllerBase
     [Produces("application/json")]
     [SwaggerOperation(
         Summary     = "Submit a new run",
-        Description = "Send `operation-type` and `instructions` as individual form fields alongside the `file` attachment.")]
+        Description = "Send `instructions` and optional `run_id` as individual form fields alongside the `file` attachment.")]
     [SwaggerResponse(202, "Run accepted", typeof(RunResponse), "application/json")]
     [SwaggerResponse(400, "Bad request")]
     public async Task<IActionResult> SubmitRun([FromForm] SubmitRunFormRequest form)
@@ -44,10 +44,11 @@ public class RunsController : ControllerBase
 
         var request = new SubmitRunRequest
         {
-            Instructions = form.Instructions
+            Instructions = form.Instructions,
+            RunId = string.IsNullOrWhiteSpace(form.RunId) ? null : form.RunId.Trim()
         };
 
-        var runId    = Guid.NewGuid().ToString();
+        var runId = request.RunId ?? Guid.NewGuid().ToString();
         var response = _store.Create(runId, request);
 
         _logger.LogInformation("Run {RunId} submitted", runId);
