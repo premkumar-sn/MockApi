@@ -48,7 +48,7 @@ public class RunsController : ControllerBase
             RunId = string.IsNullOrWhiteSpace(form.RunId) ? null : form.RunId.Trim()
         };
 
-        var runId = request.RunId ?? Guid.NewGuid().ToString();
+        var runId = (string.IsNullOrWhiteSpace(request.RunId) || request.RunId == "0") ? Guid.NewGuid().ToString() : request.RunId;
         var response = _store.Create(runId, request);
 
         _logger.LogInformation("Run {RunId} submitted", runId);
